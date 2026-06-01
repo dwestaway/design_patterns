@@ -1,9 +1,10 @@
 (function (PS) {
   "use strict";
-  var dom=PS.ui.dom, accordion=PS.ui.accordion, controls=PS.ui.controls, utils=PS.core.utils;
+  var dom=PS.ui.dom, accordion=PS.ui.accordion, controls=PS.ui.controls, utils=PS.core.utils, icons=PS.ui.icons;
+  function iconButton(name,label,onClick) { var b=dom.el("button",{type:"button",className:"icon-button","aria-label":label,onClick:onClick}); b.innerHTML=icons.icon(name); return b; }
   function create(store,codeModal) {
     var root=document.getElementById("sidebar"),scroll=dom.el("div",{className:"sidebar__scroll"}),lastSnapshot;
-    root.append(dom.el("header",{className:"sidebar__header"},[dom.el("h1",{className:"sidebar__title",text:"Pattern Studio"}),dom.el("p",{className:"sidebar__subtitle",text:"Animated backgrounds · offline ready"})]),scroll);
+    root.append(scroll);
     function savedPanel() {
       var box=dom.el("div",{className:"list"}),saves=PS.core.persistence.list(),file=dom.el("input",{type:"file",accept:"application/json",style:"display:none"});
       file.addEventListener("change",function(){var reader=new FileReader();reader.onload=function(){try{store.replace(JSON.parse(reader.result));PS.ui.toast("Scene imported.");}catch(_error){PS.ui.toast("Invalid scene JSON.");}};if(file.files[0])reader.readAsText(file.files[0]);});
@@ -11,7 +12,7 @@
       if(!saves.length)box.appendChild(dom.el("p",{className:"empty",text:"No local saves yet."}));
       saves.forEach(function(save){
         var item=dom.el("div",{className:"list-item"}),main=dom.el("button",{type:"button",className:"list-item__main",onClick:function(){store.replace(save.scene);}},[dom.el("span",{className:"list-item__title",text:save.scene.name}),dom.el("span",{className:"list-item__meta",text:new Date(save.savedAt).toLocaleDateString()})]);
-        item.append(main,controls.button("Rename",function(){var name=prompt("Rename saved scene",save.scene.name);if(name){PS.core.persistence.rename(save.id,name);render(store.getSnapshot());}},"ghost"),controls.button("Delete",function(){PS.core.persistence.remove(save.id);render(store.getSnapshot());},"danger"));
+        item.append(main,iconButton("edit","Rename saved scene",function(){var name=prompt("Rename saved scene",save.scene.name);if(name){PS.core.persistence.rename(save.id,name);render(store.getSnapshot());}}),iconButton("trash","Delete saved scene",function(){PS.core.persistence.remove(save.id);render(store.getSnapshot());}));
         box.appendChild(item);
       }); return box;
     }
@@ -19,7 +20,9 @@
       lastSnapshot=snapshot;
       root.classList.toggle("is-hidden",snapshot.sidebarHidden);
       var active=document.activeElement;
-      if(active && root.contains(active) && ["range","color","text"].indexOf(active.type)>=0) return;
+      var skipTypes=["range","color","text","checkbox","select"];
+      if(active && root.contains(active) && skipTypes.indexOf(active.type)>=0) return;
+      var scrollTop=scroll.scrollTop;
       dom.clear(scroll);
       scroll.append(
         accordion.create("Presets",PS.ui.presetsPanel.create(store),true),
@@ -31,6 +34,7 @@
       );
       var score=snapshot.scene.layers.reduce(function(total,layer){return total+Number(layer.params.density||0);},0);
       if(score>PS.core.config.denseWarningScore)scroll.prepend(dom.el("p",{className:"warning",text:"Dense composition. Consider lowering layer density before export."}));
+      scroll.scrollTop=scrollTop;
     }
     var footer=dom.el("footer",{className:"sidebar__footer"},[
       controls.button("Save",function(){var name=prompt("Save scene as",store.getScene().name);if(name){PS.core.persistence.save(store.getScene(),name);PS.ui.toast("Saved locally.");render(store.getSnapshot());}}),

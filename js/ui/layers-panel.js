@@ -4,7 +4,7 @@
   function iconButton(name,label,onClick) { var b=dom.el("button",{type:"button",className:"icon-button","aria-label":label,onClick:onClick}); b.innerHTML=icons.icon(name); return b; }
   function create(store, snapshot) {
     var root=dom.el("div",{className:"list"}), layers=snapshot.scene.layers;
-    if(!layers.length) return dom.el("p",{className:"empty",text:"No layers. Add an effect from Presets."});
+    if(!layers.length) return dom.el("p",{className:"empty",text:"No layers yet. Choose an effect under Presets."});
     layers.forEach(function(layer,index){
       var effect=PS.effects.registry.get(layer.effectId), item=dom.el("div",{className:"list-item"+(layer.id===snapshot.selectedLayerId?" is-active":"")});
       var visible=dom.el("input",{type:"checkbox","aria-label":"Toggle "+effect.name}); visible.checked=layer.enabled;
@@ -25,7 +25,7 @@
   }
   function createSelected(store,snapshot) {
     var index=snapshot.scene.layers.findIndex(function(layer){return layer.id===snapshot.selectedLayerId;});
-    if(index<0)return dom.el("p",{className:"empty",text:"Select a layer to edit its settings."});
+    if(index<0)return dom.el("p",{className:"empty",text:"Select a layer in the list above to edit it."});
     var layer=snapshot.scene.layers[index],effect=PS.effects.registry.get(layer.effectId),root=dom.el("div",{className:"list"});
     var picker=dom.el("select"); PS.effects.registry.all().forEach(function(item){var option=dom.el("option",{value:item.id,text:item.family+" · "+item.name});option.selected=item.id===layer.effectId;picker.appendChild(option);});
     picker.addEventListener("change",function(){store.update(function(next){var selected=next.layers[index];selected.effectId=picker.value;selected.params=utils.clone(PS.effects.registry.get(picker.value).defaults);});});

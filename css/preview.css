@@ -13,7 +13,7 @@
 .overlay-content { max-width: 640px; }
 .overlay-content.center { margin: auto; text-align: center; }
 .overlay-kicker { margin: 0 0 var(--space-3); color: inherit; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; opacity: 0.72; text-transform: uppercase; }
-.overlay-heading { margin: 0; color: inherit; font-size: clamp(44px, 6vw, 88px); font-weight: 600; letter-spacing: -0.06em; line-height: 0.98; }
+.overlay-heading { margin: 0; color: inherit; font-size: clamp(44px, 6vw, 88px); font-weight: 600; letter-spacing: -0.03em; line-height: 0.98; }
 .overlay-body { max-width: 520px; margin: var(--space-4) 0 0; color: inherit; font-size: 16px; opacity: 0.78; }
 .center .overlay-body { margin-inline: auto; }
 .overlay-cta { display: inline-flex; margin-top: var(--space-4); padding: 10px 18px; border: 1px solid currentColor; color: inherit; font-size: 12px; font-weight: 600; opacity: 0.9; }
