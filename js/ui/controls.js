@@ -11,7 +11,7 @@
       input.addEventListener("change",function(){ onInput(Number(input.value),false); });
       var range=dom.el("div",{className:"range-line"},[input,output]); row.append(label,range);
     } else if(def.type==="color") {
-      input=dom.el("input",{type:"color",value:value}); input.addEventListener("input",function(){onInput(input.value,true);}); input.addEventListener("change",function(){onInput(input.value,false);}); row.append(label,input);
+      input=dom.el("input",{type:"color",value:value}); input.addEventListener("input",function(){onInput(input.value,true);}); input.addEventListener("change",function(){input.blur();onInput(input.value,false);}); row.append(label,input);
     } else if(def.type==="toggle") {
       input=dom.el("input",{type:"checkbox"}); input.checked=!!value; input.addEventListener("change",function(){onInput(input.checked,false);}); row.append(label,input);
     } else if(def.type==="select") {
@@ -25,4 +25,3 @@
   function button(label, onClick, className) { return dom.el("button",{type:"button",className:"button "+(className||""),text:label,onClick:onClick}); }
   PS.ui.controls={ field:field, button:button };
 })(window.PatternStudio);
-

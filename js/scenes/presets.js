@@ -28,9 +28,8 @@
     scene("Meteor Shower","#030611",[layer("starfield",{opacity:.74,seed:201}),layer("shooting-stars",{opacity:.95,seed:202})],{heading:"Move at light speed."}),
     scene("Neon Matrix","#020905",[layer("matrix-rain",{opacity:.8,seed:301}),layer("scanline-grid",{opacity:.26,seed:302})],{heading:"Build the next system."}),
     scene("Aurora Night","#071427",[layer("aurora-ribbons",{opacity:.78,seed:401}),layer("starfield",{opacity:.5,seed:402})],{heading:"Quiet systems. Bright ideas."}),
-    scene("Cyber Grid","#07091a",[layer("scanline-grid",{opacity:.5,seed:501}),layer("circuit-pulse",{opacity:.72,seed:502}),layer("data-particles",{opacity:.56,seed:503})],{heading:"Connected by design."}),
     scene("Rainy Night","#07131b",[layer("rain",{opacity:.76,seed:601}),layer("fireflies",{opacity:.24,seed:602})],{heading:"Make room for focus."}),
-    scene("Calm Waves","#081d25",[layer("wave-lines",{opacity:.7,seed:701}),layer("aurora-ribbons",{opacity:.28,seed:702})],{heading:"Create a calmer rhythm."}),
+    scene("Gradient Bloom","#100a20",[layer("animated-gradient",{opacity:.92,seed:701,params:{palette:"Candy",color:"#ff5da2",color2:"#8b6cff",color3:"#49a5ff",color4:"#ffb86b",density:48,speed:.7,size:1.1,blur:10,blobCount:4,intensity:1}}),layer("starfield",{opacity:.22,seed:702})],{heading:"Color in motion."}),
   ];
   function clone(item) {
     var next = utils.clone(item);
@@ -39,4 +38,3 @@
   }
   PS.scenes = { presets:presets, layer:layer, clone:clone, defaultScene:function(){ return clone(presets[0]); } };
 })(window.PatternStudio);
-

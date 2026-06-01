@@ -40,7 +40,7 @@
     return out.join("");
   }
   function render(def, layer) {
-    var p = layer.params, c = escape(p.color), c2 = escape(p.color2 || p.color), speed = Math.max(.1, n(p.speed, 1)), blur = n(p.blur, 0), common = "svg{color:" + c + ";filter:blur(" + blur + "px)}";
+    var p = layer.params, c = escape(p.color), c2 = escape(p.color2 || p.color), c3 = escape(p.color3 || p.color), c4 = escape(p.color4 || p.color), speed = Math.max(.1, n(p.speed, 1)), blur = n(p.blur, 0), common = "svg{color:" + c + ";filter:blur(" + blur + "px)}";
     var body = "", style = common;
     switch (def.id) {
       case "starfield":
@@ -68,6 +68,15 @@
       case "floating-polygons":
         for (var g = 0, rg = random(layer.seed); g < Math.round(n(p.density, 40) / 5); g += 1) { var gx = rg()*1000, gy=rg()*700, gs=20+rg()*70; body += '<polygon class="poly p'+g+'" points="'+gx+','+(gy-gs)+' '+(gx+gs)+','+gy+' '+gx+','+(gy+gs)+' '+(gx-gs)+','+gy+'" style="animation-delay:'+(-rg()*8)+'s"/>'; }
         style += ".poly{fill:none;stroke:currentColor;opacity:.6;animation:poly " + (9 / speed) + "s ease-in-out infinite alternate}@keyframes poly{to{transform:translate(30px,-55px) rotate(20deg)}}"; break;
+      case "animated-gradient":
+        var gradientColors = [c,c2,c3,c4], gradientRand = random(layer.seed), blobCount = Math.round(n(p.blobCount,4)), intensity = n(p.intensity,1);
+        body = '<defs><filter id="gradient-blur"><feGaussianBlur stdDeviation="'+(50+n(p.blur,10)*4)+'"/></filter></defs><g filter="url(#gradient-blur)">';
+        for (var ag=0; ag<blobCount; ag+=1) {
+          var agx=120+gradientRand()*760, agy=80+gradientRand()*540, agr=(150+gradientRand()*170)*n(p.size,1), agOpacity=(.38+gradientRand()*.26)*intensity;
+          body += '<circle class="gradient-blob gb'+ag+'" cx="'+agx+'" cy="'+agy+'" r="'+agr+'" fill="'+gradientColors[ag%gradientColors.length]+'" opacity="'+agOpacity+'" style="animation-delay:'+(-gradientRand()*12)+'s"/>';
+        }
+        body += '</g>';
+        style += ".gradient-blob{transform-box:fill-box;transform-origin:center;animation:gradient-drift " + (12/speed) + "s ease-in-out infinite alternate}.gb1,.gb3,.gb5{animation-direction:alternate-reverse}@keyframes gradient-drift{to{transform:translate(95px,-65px) scale(1.22)}}"; break;
       case "aurora-ribbons":
         body = '<defs><linearGradient id="aurora"><stop stop-color="'+c+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient></defs><path class="ribbon r1" d="M-80 530 Q220 80 510 380 T1100 120 V760 H-80Z"/><path class="ribbon r2" d="M-80 640 Q250 240 560 440 T1100 240 V760 H-80Z"/>';
         style += ".ribbon{fill:url(#aurora);filter:blur(44px);opacity:.48;animation:aurora " + (12/speed) + "s ease-in-out infinite alternate}.r2{opacity:.32;animation-direction:alternate-reverse}@keyframes aurora{to{transform:translate(65px,-48px) scale(1.08)}}"; break;
@@ -81,4 +90,3 @@
   }
   PS.effects.svg = { render: render };
 })(window.PatternStudio);
-

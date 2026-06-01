@@ -20,7 +20,7 @@
     return root;
   }
   function updateValue(store, layerIndex, key, value, gesture) {
-    if(gesture) store.updateDuringGesture(function(next){next.layers[layerIndex].params[key]=value;});
+    if(gesture) store.updateDuringGesture(function(next){var layer=next.layers[layerIndex];if(layer.effectId==="animated-gradient")PS.effects.gradient.applyParam(layer.params,key,value);else layer.params[key]=value;});
     else store.endGesture();
   }
   function createSelected(store,snapshot) {
@@ -34,7 +34,10 @@
     root.appendChild(PS.ui.controls.field({key:"blend",label:"Blend mode",type:"select",options:["normal","screen","multiply","overlay","lighten"].map(function(value){return{label:value,value:value};})},layer.blendMode,function(value){store.update(function(next){next.layers[index].blendMode=value;});}));
     effect.controls.forEach(function(def){root.appendChild(PS.ui.controls.field(def,layer.params[def.key],function(value,gesture){
       if(def.type==="range"||def.type==="color")updateValue(store,index,def.key,value,gesture);
-      else store.update(function(next){next.layers[index].params[def.key]=value;});
+      else store.update(function(next){
+        var layer=next.layers[index];
+        if(layer.effectId==="animated-gradient")PS.effects.gradient.applyParam(layer.params,def.key,value);else layer.params[def.key]=value;
+      });
     }));});
     return root;
   }
