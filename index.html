@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Pattern Studio</title>
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/studio.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/controls.css">
+    <link rel="stylesheet" href="css/preview.css">
+    <link rel="stylesheet" href="css/modal.css">
+  </head>
+  <body>
+    <main id="studio" class="studio">
+      <section id="preview" class="preview" aria-label="Animated pattern preview">
+        <div id="layer-host" class="layer-host"></div>
+        <div id="preview-overlay" class="preview-overlay"></div>
+      </section>
+      <nav id="toolbar" class="toolbar" aria-label="Studio actions"></nav>
+      <aside id="sidebar" class="sidebar" aria-label="Pattern settings"></aside>
+      <section id="code-modal" class="modal" aria-hidden="true" aria-label="Export generated code"></section>
+      <div id="toast-region" class="toast-region" aria-live="polite"></div>
+    </main>
+
+    <script defer src="js/core/namespace.js"></script>
+    <script defer src="js/core/config.js"></script>
+    <script defer src="js/core/utils.js"></script>
+    <script defer src="js/core/seed.js"></script>
+    <script defer src="js/core/schema.js"></script>
+    <script defer src="js/core/history.js"></script>
+    <script defer src="js/core/store.js"></script>
+    <script defer src="js/core/persistence.js"></script>
+    <script defer src="js/core/url-state.js"></script>
+    <script defer src="js/effects/svg-primitives.js"></script>
+    <script defer src="js/effects/canvas-primitives.js"></script>
+    <script defer src="js/effects/registry.js"></script>
+    <script defer src="js/effects/space.js"></script>
+    <script defer src="js/effects/atmosphere.js"></script>
+    <script defer src="js/effects/digital.js"></script>
+    <script defer src="js/effects/geometric.js"></script>
+    <script defer src="js/effects/organic.js"></script>
+    <script defer src="js/scenes/presets.js"></script>
+    <script defer src="js/preview/scheduler.js"></script>
+    <script defer src="js/preview/layer-host.js"></script>
+    <script defer src="js/preview/overlay.js"></script>
+    <script defer src="js/preview/preview-controller.js"></script>
+    <script defer src="js/export/runtime-snippets.js"></script>
+    <script defer src="js/export/code-generator.js"></script>
+    <script defer src="js/ui/dom.js"></script>
+    <script defer src="js/ui/icons.js"></script>
+    <script defer src="js/ui/accordion.js"></script>
+    <script defer src="js/ui/controls.js"></script>
+    <script defer src="js/ui/presets-panel.js"></script>
+    <script defer src="js/ui/layers-panel.js"></script>
+    <script defer src="js/ui/background-panel.js"></script>
+    <script defer src="js/ui/preview-content-panel.js"></script>
+    <script defer src="js/ui/toolbar.js"></script>
+    <script defer src="js/ui/code-modal.js"></script>
+    <script defer src="js/ui/sidebar.js"></script>
+    <script defer src="js/app.js"></script>
+  </body>
+</html>
+

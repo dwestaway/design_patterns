@@ -1,0 +1,11 @@
+(function (PS) {
+  "use strict";
+  test("registry contains exactly 20 unique effects",function(){var all=PS.effects.registry.all();equal(all.length,20);equal(new Set(all.map(function(item){return item.id;})).size,20);});
+  test("every effect has renderer contracts",function(){PS.effects.registry.all().forEach(function(effect){assert(effect.defaults);assert(effect.controls.length);assert(effect.previewRenderer.mount);assert(effect.exporter);});});
+  test("store enforces three layer maximum",function(){var store=PS.core.store.create(PS.scenes.defaultScene());while(store.getScene().layers.length<3)store.addLayer(PS.scenes.layer("rain"));equal(store.addLayer(PS.scenes.layer("snow")),false);equal(store.getScene().layers.length,3);});
+  test("undo and redo restore state",function(){var store=PS.core.store.create(PS.scenes.defaultScene()),before=store.getScene().name;store.update(function(next){next.name="Changed";});store.undo();equal(store.getScene().name,before);store.redo();equal(store.getScene().name,"Changed");});
+  test("reset restores initial scene",function(){var store=PS.core.store.create(PS.scenes.defaultScene()),before=store.getScene().name;store.update(function(next){next.name="Changed";});store.reset();equal(store.getScene().name,before);});
+  test("slider gesture coalesces into one undo entry",function(){var store=PS.core.store.create(PS.scenes.defaultScene()),before=store.getScene().background.intensity;store.updateDuringGesture(function(next){next.background.intensity=.5;});store.updateDuringGesture(function(next){next.background.intensity=.8;});store.endGesture();store.undo();equal(store.getScene().background.intensity,before);assert(!store.getSnapshot().canUndo);});
+  test("URL hash round-trip preserves scene",function(){var scene=PS.scenes.defaultScene(),encoded=PS.core.urlState.encode(scene),decoded=PS.core.urlState.decode("#scene="+encoded);equal(decoded.name,scene.name);equal(decoded.layers.length,scene.layers.length);});
+  test("local storage round-trip works",function(){localStorage.removeItem(PS.core.config.savesKey);var scene=PS.scenes.defaultScene();PS.core.persistence.save(scene,"Stored");equal(PS.core.persistence.list()[0].scene.name,"Stored");localStorage.removeItem(PS.core.config.savesKey);});
+})(window.PatternStudio);

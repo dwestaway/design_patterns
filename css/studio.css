@@ -1,0 +1,45 @@
+.studio { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+.toolbar {
+  position: fixed;
+  z-index: 30;
+  top: var(--space-3);
+  left: var(--space-3);
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: rgba(17, 17, 17, 0.88);
+  border: 1px solid var(--divider);
+}
+.icon-button, .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 32px;
+  border: 1px solid transparent;
+  color: var(--text);
+  background: var(--control);
+  font-weight: 600;
+}
+.icon-button { width: 32px; padding: 0; }
+.button { padding: 0 var(--space-3); }
+.icon-button:hover, .button:hover { background: var(--control-hover); }
+.button.primary { background: var(--primary); }
+.button.primary:hover { background: var(--primary-hover); }
+.button.danger { color: #ff9da5; }
+.button.ghost { background: transparent; border-color: var(--divider); }
+.toast-region {
+  position: fixed;
+  z-index: 100;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  display: grid;
+  gap: var(--space-2);
+}
+.toast {
+  padding: var(--space-2) var(--space-3);
+  background: var(--sidebar);
+  border: 1px solid var(--divider);
+  color: var(--text);
+}
+

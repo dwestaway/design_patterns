@@ -1,0 +1,47 @@
+.field { display: grid; gap: var(--space-1); }
+.field-row { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: var(--space-3); }
+.field__label, .meta, .empty { color: var(--muted); }
+.field__output { color: var(--muted); font-size: 11px; text-align: right; }
+input[type="text"], input[type="number"], select, textarea {
+  width: 100%;
+  min-height: 30px;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--input-border);
+  border-radius: 0;
+  background: var(--input);
+  color: var(--text);
+}
+textarea { min-height: 64px; resize: vertical; }
+input[type="color"] {
+  width: 100%;
+  height: 28px;
+  padding: 2px;
+  border: 1px solid var(--input-border);
+  background: var(--input);
+}
+input[type="range"] { width: 100%; accent-color: var(--primary); }
+input[type="checkbox"] { accent-color: var(--primary); }
+.range-line { display: grid; grid-template-columns: 1fr 34px; align-items: center; gap: var(--space-2); }
+.control-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-1); }
+.list { display: grid; gap: var(--space-1); }
+.list-item {
+  display: flex;
+  min-height: 36px;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--divider);
+  background: var(--input);
+  color: var(--text);
+  text-align: left;
+}
+.list-item:hover, .list-item.is-active { border-color: var(--primary); }
+.list-item__main { min-width: 0; flex: 1; }
+.list-item__title { display: block; font-weight: 600; }
+.list-item__meta { display: block; overflow: hidden; color: var(--muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.section-label { margin: var(--space-2) 0 0; color: var(--muted); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+.inline-actions { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.inline-actions .button { min-height: 28px; padding: 0 var(--space-2); }
+.warning { padding: var(--space-2); border: 1px solid #665021; color: #ffd36a; background: #211b0f; }
+.saved-scenes { display: grid; gap: var(--space-1); padding: var(--space-2); border-top: 1px solid var(--divider); }
+
